@@ -1,5 +1,7 @@
 # QwenPaw WeChat (WebOT) Channel Plugin Guide
 
+English | [简体中文](./guide.zh.md) · [Back to README](../README.md)
+
 This guide explains how to configure, operate, and troubleshoot the independent third-party `qwenpaw-wechat-webot` plugin for QwenPaw SDK 1.2.0.
 
 - Product website: https://wechatwe.bot

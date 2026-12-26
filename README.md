@@ -1,10 +1,12 @@
 # qwenpaw-wechat-webot
 
+English | [简体中文](./README.zh.md)
+
 Standalone third-party **QwenPaw** channel plugin (SDK 1.2.0) connecting WeChat accounts via the public [WeChat WebOT](https://wechatwe.bot) `webot.stream.v1` streaming and RPC protocol.
 
 > Official product portal: https://wechatwe.bot  
 > Public documentation: https://docs.wechatwe.bot  
-> Plugin guide: [docs/guide.md](docs/guide.md)
+> Plugin guide: [docs/guide.md](./docs/guide.md)
 
 *Disclaimer: This is an independent third-party open-source plugin maintained by Dalven Istari.*
 
@@ -50,33 +52,6 @@ uv run pytest -v
 
 For local mode, set `base_url` to `http://127.0.0.1:28781`.
 
----
-
-## 中文说明
-
-`qwenpaw-wechat-webot` 是由 Dalven Istari 维护的独立第三方 **QwenPaw** 微信渠道插件（适配 SDK 1.2.0），通过 [WeChat WebOT](https://wechatwe.bot) 公开的 `webot.stream.v1` 协议收发消息与媒体。
-
-> 官网：https://wechatwe.bot  
-> 公开文档：https://docs.wechatwe.bot  
-> 完整使用指南：[docs/guide.md](docs/guide.md)
-
-### 核心特性
-
-- 标准两步式 `webot.stream.v1` 建链：HTTP POST 换取一次性 ticket，随后携带 `Sec-WebSocket-Protocol: webot.stream.v1` 与 `X-Webot-Stream-Ticket` 升级 WebSocket。
-- 自动 `ping`/`pong` 心跳，严格遵循“先完成持久交接、再发送 `ack`、接收 `acked` 确认”的事件确认流程。
-- 遇到网络断开或 `retryable: true` 的 `close`/`error` 帧时自动退避并重新申请新 ticket 重连；遇到 `401`、`403`、`409 StreamConsumerOccupied` 等不可重试错误时立即停止并上报致命错误。
-- 支持私聊（DM）与 `@chatroom` 群聊消息标准化、`@mention` 门控、引用上下文解析与基于 `eventId`/`serverId` 的去重。
-- 支持文本、图片、语音、分片视频、分片文件发送与入站媒体下载；当发送处于 `QUEUED`、`MAY_HAVE_SENT` 或 `UNKNOWN` 状态时，始终使用同一个 `operationId` 轮询，绝不重复生成新 `operationId`。
-- 支持 `connection.verify` 管理动作（通过 `readWechatSelfProfileOnDevice` 验证连通性与账号信息）。
-
-### 本地安装与测试
-
-```bash
-uv venv
-uv pip install -e ".[dev]"
-uv run pytest -v
-```
-
-### License
+## License
 
 MIT License — Copyright (c) 2026 Dalven Istari.
