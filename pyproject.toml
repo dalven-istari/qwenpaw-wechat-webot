@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qwenpaw-wechat-webot"
+version = "0.1.0"
+description = "Standalone third-party QwenPaw WeChat channel plugin using the public webot.stream.v1 protocol."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Dalven Istari", email = "dalven.istari@gmail.com" },
+]
+keywords = ["qwenpaw", "wechat", "webot", "channel", "plugin", "websocket"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "websockets>=12",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+]
+
+[project.urls]
+Homepage = "https://wechatwe.bot"
+Documentation = "https://docs.wechatwe.bot"
+
+[project.entry-points."qwenpaw.channels"]
+wechat_webot = "qwenpaw_wechat_webot.driver:WeChatWebotDriver"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qwenpaw_wechat_webot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"

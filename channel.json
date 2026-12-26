@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "channel_key": "wechat_webot",
+  "process_mode": "runner_process",
+  "config_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "base_url",
+      "api_key",
+      "device_id",
+      "account_id"
+    ],
+    "properties": {
+      "base_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "API Base URL",
+        "description": "WeChat WebOT API base URL, e.g. https://api.wechatwe.bot (cloud) or http://127.0.0.1:28781 (local).",
+        "default": "https://api.wechatwe.bot",
+        "examples": [
+          "https://api.wechatwe.bot",
+          "http://127.0.0.1:28781"
+        ]
+      },
+      "api_key": {
+        "type": "string",
+        "minLength": 1,
+        "format": "password",
+        "writeOnly": true,
+        "title": "API Key",
+        "description": "Bearer API key issued for your WeChat WebOT device/account."
+      },
+      "device_id": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Device ID",
+        "description": "Public WebOT deviceId hosting the target WeChat account."
+      },
+      "account_id": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Account ID",
+        "description": "Public WebOT accountId of the connected WeChat account."
+      },
+      "consumer_id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{16,64}$",
+        "minLength": 16,
+        "maxLength": 64,
+        "title": "Consumer ID",
+        "description": "Unique stream consumer identifier (16-64 chars matching ^[A-Za-z0-9_-]{16,64}$). Auto-generated if omitted."
+      },
+      "group_require_mention": {
+        "type": "boolean",
+        "default": true,
+        "title": "Require @mention in Groups",
+        "description": "When true, @chatroom group messages are only forwarded when the account is @mentioned."
+      },
+      "subscriptions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "MESSAGE"
+          ]
+        },
+        "default": [
+          "MESSAGE"
+        ],
+        "minItems": 1,
+        "uniqueItems": true,
+        "title": "Stream Subscriptions",
+        "description": "Event stream subscriptions requested during ticket exchange."
+      },
+      "poll_interval_ms": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 30000,
+        "default": 500,
+        "title": "Operation Poll Interval (ms)",
+        "description": "Delay between status polls when a send operation is QUEUED, MAY_HAVE_SENT, or UNKNOWN."
+      },
+      "poll_max_attempts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 20,
+        "title": "Operation Poll Max Attempts",
+        "description": "Maximum number of read*OperationOnDevice polls using the same operationId before reporting an ambiguous delivery error."
+      }
+    }
+  },
+  "x-qwenpaw-exclusive-resources": [
+    [
+      "base_url",
+      "device_id",
+      "account_id"
+    ]
+  ]
+}

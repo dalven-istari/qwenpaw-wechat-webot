@@ -1,0 +1,16 @@
+{
+  "id": "wechat-webot",
+  "name": "WeChat (WebOT)",
+  "version": "0.1.0",
+  "type": "channel",
+  "sdk": {
+    "version": "1.2.0"
+  },
+  "entry": "qwenpaw_wechat_webot.driver:WeChatWebotDriver",
+  "channel_manifest": "channel.json",
+  "description": "Standalone third-party QwenPaw WeChat channel plugin speaking the public webot.stream.v1 protocol.",
+  "author": "Dalven Istari",
+  "license": "MIT",
+  "homepage": "https://wechatwe.bot",
+  "documentation": "https://docs.wechatwe.bot"
+}
